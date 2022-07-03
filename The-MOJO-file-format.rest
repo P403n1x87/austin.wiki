@@ -1,7 +1,7 @@
 Specification
 =============
 
-This page describes Austin's MOJO binary file format. At the high level, it consists of a stream of events that correspond to the various parts of Austin's default output format. Each MOJO file has a header with a magic sequence of bytes and a version number.
+This page describes Austin's MOJO binary file format for version 1. At the high level, it consists of a stream of events that correspond to the various parts of Austin's default output format. Each MOJO file has a header with a magic sequence of bytes and a version number.
 
 Data types
 ----------
