@@ -1,0 +1,68 @@
+Specification
+=============
+
+This page describes Austin's MOJO binary file format. At the high level, it consists of a stream of events that correspond to the various parts of Austin's default output format. Each MOJO file has a header with a magic sequence of bytes and a version number.
+
+Data types
+----------
+
+There are only two fundamental data types used by the MOJO format: strings and varints. A string is a null-terminated sequence of bytes. A varint is an integer of variable size which is encoded as follows: the most significant bit of each byte determines whether the next byte is part of the number. The second most significant bit of the first byte is the sign bit. Hence, only the last 6 least significant bits of the first byte contribute to the value of the integer, whereas for each of the subsequent bytes, the number of bits is 7. For example, the byte sequence ``C3 02`` encodes the integer ``-131``.
+
+
+Header
+------
+
+A MOJO file starts with the byte sequence
+
++--------------+----------------+
+| Byte 0 .. 2  | Byte 3 ..      |
++==============+================+
+| ``MOJ``      | version varint |
++--------------+----------------+
+
+that is, the byte sequence ``MOJ`` followed by the varint encoding of the format version. The initial version is 1.
+
+
+Events
+------
+
+Each event has the following structure
+
++-----------+--------------+
+| Byte 0    | Byte 1 .. n  |
++===========+==============+
+| Event ID  | Event data   |
++-----------+--------------+
+
+Note that some event might not have any additional event data. The currently supported event IDs are listed in the following table.
+
+.. list-table::
+   :widths: 1 4
+   :header-rows: 1
+
+   * - Event ID
+     - Description
+   * - 0
+     - Reserved.
+   * - 1
+     - Metadata. This is in the form of a pair of strings.
+   * - 2
+     - Stack. This signals the beginning of a frame stack. The event data includes the PID as varint and the thread ID as a string. Every new stack event signals the end of the previous stack (if any) and the beginning of a new one.
+   * - 3
+     - Frame. This event carries information about a frame. The event data consists of a varint for the frame key identifier, two strings for the file name and the function respectively, and a varint for the line number.
+   * - 4
+     - Invalid frame. Emitted when an invalid frame is detected.
+   * - 5
+     - Frame reference. A reference to a frame by key identifier. These events define the actual frame content of frame stacks.
+   * - 6
+     - Kernel frame. Emitted by the austinp variant to report a kernel frame. The event data is a single string with the name of the kernel symbol.
+   * - 7
+     - Garbage collector. Emitted if the garbage collector is running while sampling with the garbage collector option. This event has no additional data.
+   * - 8
+     - Idle stack. Emitted if the stack is idle (only in full mode). This event has no additional data.
+   * - 9
+     - Time metric. A time delta. The event data is a single varint.
+   * - 10
+     - Memory metric. A memory delta. The event data is a single varint.
+
+
