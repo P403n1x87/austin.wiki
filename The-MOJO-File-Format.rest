@@ -34,7 +34,7 @@ Each event has the following structure
 | Event ID  | Event data   |
 +-----------+--------------+
 
-Note that some event might not have any additional event data. The currently supported event IDs are listed in the following table.
+Note that some events might not have any additional event data. The currently supported event IDs are listed in the following table.
 
 .. list-table::
    :widths: 1 4
