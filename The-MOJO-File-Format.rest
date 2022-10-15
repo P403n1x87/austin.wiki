@@ -49,7 +49,7 @@ Note that some events might not have any additional event data. The currently su
    * - 2
      - Stack. This signals the beginning of a frame stack. The event data includes the PID as varint and the thread ID as a string. Every new stack event signals the end of the previous stack (if any) and the beginning of a new one.
    * - 3
-     - Frame. This event carries information about a frame. The event data consists of a varint for the frame key identifier, two strings for the file name and the function respectively, and a varint for the line number.
+     - Frame. This event carries information about a frame. The event data consists of a varint for the frame key identifier, two varint string reference keys for the file name and the function respectively, and a varint for the line number.
    * - 4
      - Invalid frame. Emitted when an invalid frame is detected.
    * - 5
@@ -64,5 +64,13 @@ Note that some events might not have any additional event data. The currently su
      - Time metric. A time delta. The event data is a single varint.
    * - 10
      - Memory metric. A memory delta. The event data is a single varint.
+   * - 11
+     - String event. This is a pair of a varint key followed by a literal string. Used to provide a mapping between a string and a string reference
+   * - 12
+     - String reference. A reference to a string by varint key.
 
 
+Notes
+-----
+
+Reference events, like frame and string events, make use of varint key. To further reduce the size of MOJO files, these keys are such that their varint-encoded value is at most 4 bytes, for a total of ``2^27`` (~134 M) possible values.
