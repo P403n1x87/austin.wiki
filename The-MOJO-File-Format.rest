@@ -37,37 +37,65 @@ Each event has the following structure
 Note that some events might not have any additional event data. The currently supported event IDs are listed in the following table.
 
 .. list-table::
-   :widths: 1 4
+   :widths: 1 2 2 4
    :header-rows: 1
 
    * - Event ID
+     - Name
+     - Event Data
      - Description
    * - 0
+     - 
+     -
      - Reserved.
    * - 1
-     - Metadata. This is in the form of a pair of strings.
+     - Metadata
+     - *key*: ``string``, *value*: ``string``
+     - Metadata key-value pair, e.g. Austin version, detected Python version, sampling metrics etc... .
    * - 2
-     - Stack. This signals the beginning of a frame stack. The event data includes the PID as varint and the thread ID as a string. Every new stack event signals the end of the previous stack (if any) and the beginning of a new one.
+     - Stack
+     - *pid*: ``varint``, *tid*: ``string``
+     - This signals the beginning of a frame stack. The event data includes the PID and the thread ID. Every new stack event signals the end of the previous stack (if any) and the beginning of a new one.
    * - 3
-     - Frame. This event carries information about a frame. The event data consists of a varint for the frame key identifier, two varint string reference keys for the file name and the function respectively, and a varint for the line number.
+     - Frame
+     - *key*: ``varint``, *filename_key*: ``varint``, *scope_key*: ``varint``, *line*: ``varint``
+     - This event carries information about a frame. The event data consists of the frame key identifier, two string references for the file path and the function name respectively, and the line number.
    * - 4
-     - Invalid frame. Emitted when an invalid frame is detected.
+     - Invalid frame
+     -
+     - Emitted when an invalid frame is detected.
    * - 5
-     - Frame reference. A reference to a frame by key identifier. These events define the actual frame content of frame stacks.
+     - Frame reference
+     - *frame_key*: ``varint``
+     - A reference to a frame by key identifier. These events define the actual frame content of frame stacks.
    * - 6
-     - Kernel frame. Emitted by the austinp variant to report a kernel frame. The event data is a single string with the name of the kernel symbol.
+     - Kernel frame
+     - *symbol*: ``string``
+     - Emitted by the austinp variant to report a kernel frame. The event data is a single string with the name of the kernel symbol.
    * - 7
-     - Garbage collector. Emitted if the garbage collector is running while sampling with the garbage collector option. This event has no additional data.
+     - Garbage collector
+     - 
+     - Emitted if the garbage collector is running while sampling with the garbage collector option.
    * - 8
-     - Idle stack. Emitted if the stack is idle (only in full mode). This event has no additional data.
+     - Idle stack
+     -
+     - Emitted if the stack is idle (only in full mode).
    * - 9
-     - Time metric. A time delta. The event data is a single varint.
+     - Time metric
+     - *value*: ``varint``
+     - A time delta in microseconds
    * - 10
-     - Memory metric. A memory delta. The event data is a single varint.
+     - Memory metric
+     - *value*: ``varint``
+     - A memory delta in bytes.
    * - 11
-     - String event. This is a pair of a varint key followed by a literal string. Used to provide a mapping between a string and a string reference
+     - String event
+     - *key*: ``varint``, *value*: ``string``
+     - This is a pair of key followed by a literal string. Used to provide a mapping between a string and a string reference, which is used to reduce redundancy.
    * - 12
-     - String reference. A reference to a string by varint key.
+     - String reference
+     - *string_key*: ``varint``
+     - A reference to a string by key.
 
 
 Notes
