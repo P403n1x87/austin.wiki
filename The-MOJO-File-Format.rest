@@ -1,7 +1,7 @@
 Specification
 =============
 
-This page describes Austin's MOJO binary file format for version 1. At the high level, it consists of a stream of events that correspond to the various parts of Austin's default output format. Each MOJO file has a header with a magic sequence of bytes and a version number.
+This page describes Austin's MOJO binary file format for version 2. At the high level, it consists of a stream of events that correspond to the various parts of Austin's default output format. Each MOJO file has a header with a magic sequence of bytes and a version number.
 
 Data types
 ----------
@@ -20,7 +20,7 @@ A MOJO file starts with the byte sequence
 | ``MOJ``      | version varint |
 +--------------+----------------+
 
-that is, the byte sequence ``MOJ`` followed by the varint encoding of the format version. The initial version is 1.
+that is, the byte sequence ``MOJ`` followed by the varint encoding of the format version. The initial version is 1. The current version is 2.
 
 
 Events
@@ -58,8 +58,8 @@ Note that some events might not have any additional event data. The currently su
      - This signals the beginning of a frame stack. The event data includes the PID and the thread ID. Every new stack event signals the end of the previous stack (if any) and the beginning of a new one.
    * - 3
      - Frame
-     - *key*: ``varint``, *filename_key*: ``varint``, *scope_key*: ``varint``, *line*: ``varint``
-     - This event carries information about a frame. The event data consists of the frame key identifier, two string references for the file path and the function name respectively, and the line number.
+     - *key*: ``varint``, *filename_key*: ``varint``, *scope_key*: ``varint``, *line*: ``varint``, *line_end*: ``varint``, *column*: ``varint``, *column_end*: ``varint``
+     - This event carries information about a frame. The event data consists of the frame key identifier, two string references for the file path and the function name respectively, and the location information. The location information consists of 4 numbers: the start and end line, and the start and end column. A value of 0 indicates that no information is available for that location value.
    * - 4
      - Invalid frame
      -
