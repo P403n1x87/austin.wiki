@@ -1,7 +1,7 @@
 Specification
 =============
 
-This page describes Austin's MOJO binary file format for version 2. At the high level, it consists of a stream of events that correspond to the various parts of Austin's default output format. Each MOJO file has a header with a magic sequence of bytes and a version number.
+This page describes Austin's MOJO binary file format for version 3. At the high level, it consists of a stream of events that correspond to the various parts of Austin's default output format. Each MOJO file has a header with a magic sequence of bytes and a version number.
 
 Data types
 ----------
@@ -20,7 +20,7 @@ A MOJO file starts with the byte sequence
 | ``MOJ``      | version varint |
 +--------------+----------------+
 
-that is, the byte sequence ``MOJ`` followed by the varint encoding of the format version. The initial version is 1. The current version is 2.
+that is, the byte sequence ``MOJ`` followed by the varint encoding of the format version. The initial version is 1. The latest version is 3.
 
 
 Events
@@ -54,8 +54,8 @@ Note that some events might not have any additional event data. The currently su
      - Metadata key-value pair, e.g. Austin version, detected Python version, sampling metrics etc... .
    * - 2
      - Stack
-     - *pid*: ``varint``, *tid*: ``string``
-     - This signals the beginning of a frame stack. The event data includes the PID and the thread ID. Every new stack event signals the end of the previous stack (if any) and the beginning of a new one.
+     - *pid*: ``varint``, *iid*: ``varint``, *tid*: ``string``
+     - This signals the beginning of a frame stack. The event data includes the PID, the interpreter ID, and the thread ID. Every new stack event signals the end of the previous stack (if any) and the beginning of a new one.
    * - 3
      - Frame
      - *key*: ``varint``, *filename_key*: ``varint``, *scope_key*: ``varint``, *line*: ``varint``, *line_end*: ``varint``, *column*: ``varint``, *column_end*: ``varint``
@@ -102,3 +102,10 @@ Notes
 -----
 
 Reference events, like frame and string events, make use of varint key. To further reduce the size of MOJO files, these keys are such that their varint-encoded value is at most 4 bytes, for a total of ``2^27`` (~134 M) possible values.
+
+
+Previous versions
+-----------------
+
+- `MOJO v1 <https://github.com/P403n1x87/austin/wiki/The-MOJO-File-Format/05162be9c3dc27aa45e26075e4f5139ff8643116>`_
+- `MOJO v2 <https://github.com/P403n1x87/austin/wiki/The-MOJO-File-Format/55bf8b2a6720e289d5373cdc20b4b7d967ab7e53>`_
