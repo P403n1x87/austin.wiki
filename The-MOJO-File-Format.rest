@@ -104,6 +104,12 @@ Notes
 Reference events, like frame and string events, make use of varint key. To further reduce the size of MOJO files, these keys are such that their varint-encoded value is at most 4 bytes, for a total of ``2^27`` (~134 M) possible values.
 
 
+What changed
+------------
+
+- The Stack event now carries sub-interpreter identification information.
+
+
 Previous versions
 -----------------
 
